@@ -181,7 +181,7 @@ h1,h2,h3,h4{ font-family:var(--ff-disp); font-weight:600; line-height:1.05; lett
 .header--float{ /* header stays solid + sticky; class retained for markup parity */ }
 .nav{ display:flex; align-items:center; justify-content:space-between; gap:24px; height:78px; }
 .brand{ display:flex; align-items:center; gap:12px; z-index:2; }
-.brand img{ height:38px; width:auto; filter:brightness(0) invert(1); transition:filter .3s; }
+.brand img{ height:38px; width:auto; display:block; }
 .nav__links{ display:flex; align-items:center; gap:4px; }
 .nav__links > li > a{
   font-family:var(--ff-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase;
@@ -533,7 +533,7 @@ body.menu-open .drawer{ transform:translateY(0); }
    ========================================================================== */
 .footer{ background:var(--ink); color:var(--text-inv); position:relative; overflow:hidden; }
 .footer__top{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:clamp(28px,4vw,56px); padding-block:clamp(56px,7vw,84px); }
-.footer__brand img{ height:44px; width:auto; filter:brightness(0) invert(1); margin-bottom:20px; }
+.footer__brand img{ height:44px; width:auto; margin-bottom:20px; }
 .footer__brand p{ color:var(--muted-inv); font-size:.96rem; max-width:34ch; margin-bottom:22px; }
 .footer h5{ font-family:var(--ff-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
 .footer__links a{ display:block; padding:8px 0; color:var(--muted-inv); font-size:.96rem; transition:.3s var(--ease); }

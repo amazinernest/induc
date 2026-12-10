@@ -160,3 +160,16 @@
     });
   }
 })();
+
+/* 2026 redesign: keyboard-friendly drawer, gallery filters and service enquiries. */
+(function(){
+ const menu=document.querySelector('.burger'),drawer=document.querySelector('.drawer');
+ if(menu&&drawer){
+  const sync=()=>{const open=document.body.classList.contains('menu-open');drawer.inert=!open;drawer.setAttribute('aria-hidden',String(!open));};
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync();
+  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('menu-open'))return;if(e.key==='Escape'){menu.click();menu.focus();}if(e.key==='Tab'){const focusables=[menu,...drawer.querySelectorAll('a[href]')];const i=focusables.indexOf(document.activeElement);if(!e.shiftKey&&i===focusables.length-1){e.preventDefault();menu.focus();}if(e.shiftKey&&i===0){e.preventDefault();focusables.at(-1).focus();}}});
+  window.addEventListener('resize',()=>{if(window.innerWidth>1080&&document.body.classList.contains('menu-open'))menu.click();});
+ }
+ const filters=document.querySelectorAll('[data-filter]');filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.querySelectorAll('[data-category]').forEach(item=>item.hidden=btn.dataset.filter!=='all'&&item.dataset.category!==btn.dataset.filter);}));
+ const select=document.querySelector('#service');if(select){const slug=t=>t.toLowerCase().replace(/&/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const service=new URLSearchParams(location.search).get('service');for(const option of select.options){if(slug(option.textContent.trim())===service)select.value=option.value;}}
+})();
