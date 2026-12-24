@@ -1,4 +1,10 @@
-# INDUC Nigeria Limited — website
+# INDUC Nigeria Limited
+
+Corporate website for an industrial supplier of chemicals, filtration, compressed air and water treatment.
+
+**[Visit the live site](https://www.induc.org/)** | **[Read the case study](https://www.e65web.com.ng/work/induc-nigeria/)**
+
+[![INDUC Nigeria Limited](https://raw.githubusercontent.com/amazinernest/e65web-studio/main/assets/work/induc-1.webp)](https://www.induc.org/)
 
 Static, framework-free website for **INDUC Nigeria Limited** (induc.org): specialised chemicals, filtration and gas systems, industrial air power, water treatment and safety consultancy.
 
